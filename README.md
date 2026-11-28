@@ -34,7 +34,7 @@ NetworkEngineering/
 | A3 | [Cables and devices](A_NetworkEngineeringBasics/A3_CableAndDevices.md) | CAT5e/6/6a, DAC, multi-mode and single-mode fiber, hub, switch, router, modem, access point, MAC learning | Published |
 | A4 | [Protocols and ports](A_NetworkEngineeringBasics/A4_ProtocolsAndPorts.md) | Common ports, encrypted vs plaintext services, TCP vs UDP, ARP | Published |
 | A5 | [OSI and TCP/IP models](A_NetworkEngineeringBasics/A5_TCP-IP-AndOSI_Models.md) | Seven layers, encapsulation, bottom-up troubleshooting | Published |
-| A6 | [Binary system and IPv4](A_NetworkEngineeringBasics/A6_BinarySystemAndIPv4.md) | Binary conversion, 32-bit addresses, masks, CIDR, private and special ranges | In progress |
+| A6 | [Binary system and IPv4](A_NetworkEngineeringBasics/A6_BinarySystemAndIPv4.md) | Binary conversion, 32-bit addresses, masks, CIDR, private and special ranges | Published |
 | A7 | [Subnetting calculations](A_NetworkEngineeringBasics/A7_SubnettingCalculations.md) | Network, broadcast and host range, block-size method | In progress |
 | A8 | [VLSM](A_NetworkEngineeringBasics/A8_VLSM-Calculations.md) | Variable-length subnet planning, overlap checks | In progress |
 | A9 | [IPv6](A_NetworkEngineeringBasics/A9_IPv6.md) | Address notation, /64, address types, NDP | In progress |
