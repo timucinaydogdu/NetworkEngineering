@@ -26,6 +26,20 @@ https://subnetipv4.com/
 
 ![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-11-29 08.16.50.png>)
 
+## VLSM - Hostlara göre Subnetting
+
+* Host büyüklüklerine göre alt ağ adres gruplarının ayarlanmasıdır. 
+
+    * Host adeti $2^n$ şeklinde kapsayacak şekilde belirlenir. 
+    * Host sayısı büyükten > küçüğe sıralanır. 
+    * Her alt ağa kendi boyutuna uygun önek vermek. 
+    * Ağ başlangınç bitişlerine dikkat etmek. 
+
+![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-11-29 15.48.31.png>)
+
+**IP Çakışmaları** : En sık yapılan hatalardan IP çakışmaları. Verilen IP nin başka bir network alanına dahil olarak hata üretmesi.  
+
+
 ## Bu aşamanın notları
 * Subnetting: büyük ağı bölmek. Daha az broadcast, daha çok güvenlik, adres tasarrufu.
 * IP AND maske = ağ adresi. Host bitleri hep 0 → ağ adresi, hep 1 → broadcast.
@@ -34,6 +48,13 @@ https://subnetipv4.com/
 * Tablo: /25 128 · /26 64 · /27 32 · /28 16 · /29 8 · /30 4 (blok boyutları).
 * Aynı ağda mı? İki IP'yi aynı maskeyle AND'le; sonuçlar eşitse aynı ağ.
 * Gerçekte: /30 router linkleri, /29 DMZ, /28 yönetim, /24 sunucu VLAN, /32 loopback.
+* VLSM: aynı bloğu farklı uzunlukta öneklerle, ihtiyaca göre bölmek. Adres israfını önler.
+* Önek bulma: host + 2 → kapsayan 2'nin kuvveti → 32 − host bit sayısı.
+* Sıra: büyükten küçüğe. Her alt ağ kendi blok boyutunun katında başlar.
+* Router bağlantısı /30 (ya da /31), küçük ihtiyaç /28–/29, standart sunucu VLAN /24.
+* Çakışma = iki alt ağın adres aralıkları kesişmesi. Denetimde ilk aranan hata.
+* İyi plan: boş rezerv bırakır, her alt ağın amacını yazar (IPAM).
+
 
 ## Lab-Raporu
 - IP calc uygulaması

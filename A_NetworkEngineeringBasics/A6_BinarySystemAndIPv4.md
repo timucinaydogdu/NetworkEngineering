@@ -9,7 +9,7 @@
 
 * **Network**           : IP'sinin ağ adresini belirten kısımdır. 
 
-* **Host**              : IP adresinin kullanıcı cihaz sayısının belirlendiği kısımdır. 
+* **Host**              : IP adresinin kullanıcı cihaz sayısının belirlendiği kısımdır. Host biti $2^n$-2 olarak hesaplanır.
 
 * **CIDR Gösterimi**    : IP adresinin ve SubnetMaskın basit şekilde gösterilmesidir. 
 
