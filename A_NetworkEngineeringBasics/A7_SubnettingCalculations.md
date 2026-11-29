@@ -20,10 +20,11 @@
 **Subnet Alıştırma**
 https://subnetipv4.com/
 
-## Adres Tiplerinin Kullanım Alanları
-* İç ağ adresleri, internete yönlendirilmez. 
-    * 10.0.0.0/8
+## Eşit aralıkla Subnet oluşturulmak
 
+* Bölünmek istenilen alt ağ sayısı kadar bit ayrılır. Ayrılan her bir bit $2^x$ nin kuvveti adedince alt ağ oluşturur. $2^x$ - 2 adette hostu oluşturulabilir. 
+
+![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-11-29 08.16.50.png>)
 
 ## Bu aşamanın notları
 * Subnetting: büyük ağı bölmek. Daha az broadcast, daha çok güvenlik, adres tasarrufu.
