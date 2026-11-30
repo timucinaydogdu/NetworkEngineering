@@ -285,3 +285,36 @@ Hosts/Net: 62                    Class C, Private Internet
 ```
 ---
 ---
+
+## Ders 8
+-   Cihazın IPv6 adresleri
+```bash
+ifconfig en0 | grep inet6
+```
+```bash
+-> inet6 fe80::1057:e02:4430:68df%en0 prefixlen 64 secured scopeid 0x7
+-> inet6 fde5:7eb9:d58b:4b02:416:4b1a:d36b:84c5 prefixlen 64 autoconf secured
+-> inet6 2a02:4e0:2d36:379:14e0:fed0:a66f:13d6 prefixlen 64 autoconf secured
+-> inet6 2a02:4e0:2d36:379:35e9:1d7c:52f:2dee prefixlen 64 autoconf temporary
+```
+---
+---
+-    Loopback ve IPv6 internet testi
+```bash
+ping6 -c 2 ::1
+curl -s -6 https://api64.ipify.org; echo
+dig AAAA example.com +short
+```
+```bash
+PING6(56=40+8+8 bytes) ::1 --> ::1
+16 bytes from ::1, icmp_seq=0 hlim=64 time=0.135 ms
+16 bytes from ::1, icmp_seq=1 hlim=64 time=0.107 ms
+
+--- ::1 ping6 statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.107/0.121/0.135/0.014 ms
+2606:4700:10::xx:xx
+2606:4700:10::xx:xx
+```
+---
+---
