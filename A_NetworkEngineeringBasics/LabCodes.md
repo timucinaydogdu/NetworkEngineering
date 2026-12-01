@@ -318,3 +318,149 @@ round-trip min/avg/max/std-dev = 0.107/0.121/0.135/0.014 ms
 ```
 ---
 ---
+
+## Ders 9
+-   Yönlendirme Tablosu
+```bash
+netstat -rn -f inet | head -12
+```
+```bash
+Routing tables
+
+Internet:
+Destination        Gateway            Flags               Netif Expire
+default            192.168.1.1        UGScg                 en0
+127                127.0.0.1          UCS                   lo0
+127.0.0.1          127.0.0.1          UH                    lo0
+169.254            link#7             UCS                   en0      !
+192.168.1          link#7             UCS                   en0      !
+192.168.1.1/32     link#7             UCS                   en0      !
+192.168.1.1        10:3c:59:96:79:9a  UHLWIir               en0   1182
+192.168.1.3        link#7             UHLWI                 en0      !
+```
+---
+---
+- Belirli bir hedef için yol
+```bash
+route -n get default
+route -n get 8.8.8.8
+```
+```bash
+   route to: default
+destination: default
+       mask: default
+    gateway: 192.168.1.1
+  interface: en0
+      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500         0
+   route to: 8.8.8.8
+destination: default
+       mask: default
+    gateway: 192.168.1.1
+  interface: en0
+      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500         0
+```
+---
+---
+- TraceRoute Yolun Adımları
+```bash
+traceroute -n 1.1.1.1
+```
+```bash
+traceroute to 1.1.1.1 (1.1.1.1), 64 hops max, 40 byte packets
+ 1  192.168.1.1  0.962 ms  0.475 ms  0.558 ms
+ 2  * * *
+ 3  172.19.7.129  20.756 ms  23.851 ms  27.951 ms
+ 4  172.16.197.169  16.839 ms  35.913 ms  26.998 ms
+ 5  10.205.226.237  18.125 ms  22.952 ms  24.975 ms
+ 6  172.31.249.68  27.993 ms
+    172.31.247.71  26.049 ms
+    172.31.249.71  19.921 ms
+ 7  172.31.244.133  21.907 ms  21.034 ms *
+ 8  * 172.31.247.33  51.292 ms *
+ 9  172.31.247.33  47.338 ms  55.647 ms
+    10.205.226.126  133.048 ms
+10  172.16.160.79  119.185 ms *  20.656 ms
+11  172.16.160.79  28.900 ms
+    172.16.235.68  27.145 ms  18.741 ms
+12  172.16.235.68  21.088 ms
+    172.16.235.49  18.960 ms
+    172.16.235.68  20.806 ms
+13  172.16.204.111  40.101 ms *  62.501 ms
+14  172.16.204.111  94.412 ms
+    172.16.202.221  68.924 ms  92.184 ms
+15  * 172.16.202.221  35.206 ms  26.009 ms
+16  * * *
+17  10.40.184.134  29.093 ms
+    10.40.131.212  56.918 ms *
+18  10.40.184.134  62.618 ms  39.780 ms
+    80.231.203.4  79.433 ms
+19  80.231.203.4  95.372 ms *  83.925 ms
+20  80.231.85.165  111.160 ms  149.488 ms
+    80.231.203.1  107.342 ms
+21  141.101.65.184  102.802 ms
+    141.101.65.185  80.054 ms  79.811 ms
+22  141.101.65.184  80.202 ms
+    141.101.65.231  82.630 ms
+    141.101.65.241  79.878 ms
+23  141.101.65.219  77.139 ms
+    1.1.1.1  79.872 ms
+    141.101.65.199  80.950 ms
+```
+---
+---
+## Ders 10
+-   MAC'in ve komşu MAC'ler
+```bash
+ifconfig en0 | grep ether
+arp -a
+```
+```bash
+        ether c8:80:6d:24:ad:fa
+? (192.168.1.1) at 10:3c:xx:xx:xx:xx on en0 ifscope [ethernet]
+? (192.168.1.131) at xx:xx:xx:xx :52:30 on en0 ifscope [ethernet]
+? (192.168.1.143) at 8c:33:96:xx:xx:xx on en0 ifscope [ethernet]
+? (192.168.1.151) at 50:ff:20:xx:xx:xx on en0 ifscope [ethernet]
+? (192.168.1.178) at c8:80:6d:xx:xx:xx on en0 ifscope permanent [ethernet]
+? (192.168.1.182) at c0:95:6d:xx:xx:xx on en0 ifscope [ethernet]
+? (192.168.1.198) at fa:ef:a4:xx:xx:xx on en0 ifscope [ethernet]
+? (192.168.1.255) at ff:ff:ff:ff:ff:ff on en0 ifscope [ethernet]
+mdns.mcast.net (224.0.0.251) at 1:0:5e:0:0:fb on en0 ifscope permanent [ethernet]
+? (239.255.255.250) at 1:0:5e:xx:xx:xx on en0 ifscope permanent [ethernet]
+```
+---
+---
+
+- Broadcast çerçevelerini yakala
+```bash
+sudo tcpdump -i en0 -n -e -c 5 ether broadcast
+```
+```bash
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on en0, link-type EN10MB (Ethernet), snapshot length 524288 bytes
+16:01:30.912548 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.1.1 tell 192.168.1.151, length 46
+16:01:47.904774 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.1.1 tell 192.168.1.151, length 46
+16:01:51.529484 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 82: 192.168.1.151.3517 > 192.168.1.255.3517: UDP, length 40
+16:01:51.530044 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 82: 192.168.1.151.3517 > 192.168.1.255.3517: UDP, length 40
+16:01:54.569497 fa:ef:a4:34:00:61 > ff:ff:ff:ff:ff:ff, 802.3, length 6: LLC, dsap Null (0x00) Individual, ssap Null (0x00) Response, ctrl 0xaf: Unnumbered, xid, Flags [Response], length 6: 01 02
+5 packets captured
+1214 packets received by filter
+0 packets dropped by kernel
+```
+---
+---
+
+- Mac'te VLAN var mı?
+```bash
+networksetup -listVLANs
+python3 -c "print(2**12, 2**12-2)"
+```
+```bash
+You do not have any VLANs configured on this system.
+4096 4094
+```
+---
+---
