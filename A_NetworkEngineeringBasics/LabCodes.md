@@ -464,3 +464,103 @@ You do not have any VLANs configured on this system.
 ```
 ---
 ---
+## Ders 11
+-   DHCP'nin verdiği bilgiler
+```bash
+ipconfig getpacket en0
+```
+```bash
+op = BOOTREPLY
+htype = 1
+flags = 0x0
+hlen = 6
+hops = 0
+xid = 0x1aa8660e
+secs = 0
+ciaddr = 192.168.1.178
+yiaddr = 192.168.1.178
+siaddr = 0.0.0.0
+giaddr = 0.0.0.0
+chaddr = c8:80:6d:24:ad:fa
+sname =
+file =
+options:
+Options count is 7
+dhcp_message_type (uint8): ACK 0x5
+server_identifier (ip): 192.168.1.1
+lease_time (uint32): 0x15180
+subnet_mask (ip): 255.255.255.0
+router (ip_mult): {192.168.1.1}
+domain_name_server (ip_mult): {192.168.1.1}
+end (none):
+```
+---
+---
+-   DNS: sorgula ve çözülme yolunu izle
+```bash
+scutil --dns | head -8
+dig example.com +noall +answer
+dig +trace example.com | head -20
+dig -x 1.1.1.1 +short
+```
+```bash
+NS configuration
+
+resolver #1
+  nameserver[0] : 192.168.1.1
+  if_index : 7 (en0)
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00020002 (Reachable,Directly Reachable Address)
+
+
+; <<>> DiG 9.10.6 <<>> example.com +noall +answer
+;; global options: +cmd
+example.com.            243     IN      A       172.66.147.243
+example.com.            243     IN      A       104.20.23.154
+;; Warning: Message parser reports malformed message packet.
+
+; <<>> DiG 9.10.6 <<>> +trace example.com
+;; global options: +cmd
+;; Received 44 bytes from 192.168.1.1#53(192.168.1.1) in 4 ms
+
+one.one.one.one.
+```
+---
+---
+-   Farklı kayıt türleri
+```bash
+dig example.com AAAA +short
+dig example.com NS +short
+dig gmail.com MX +short
+dig example.com TXT +short
+```
+```bash
+2606:4700:10::6814:179a
+2606:4700:10::ac42:93f3
+elliott.ns.cloudflare.com.
+hera.ns.cloudflare.com.
+10 alt1.gmail-smtp-in.l.google.com.
+40 alt4.gmail-smtp-in.l.google.com.
+20 alt2.gmail-smtp-in.l.google.com.
+5 gmail-smtp-in.l.google.com.
+30 alt3.gmail-smtp-in.l.google.com.
+"v=spf1 -all"
+"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+```
+---
+---
+-   NAT'ın görünümü
+```bash
+ipconfig getifaddr en0
+curl -s https://api.ipify.org; echo
+netstat -an -p tcp | grep ESTABLISHED | head -4
+```
+```bash
+192.168.1.178
+tcp6       0      0  2a02:4e0:2d36:37.55133 2a04:4e42:92::34.443   ESTABLISHED
+tcp4       0      0  192.168.1.178.55132    34.107.243.93.443      ESTABLISHED
+tcp4       0      0  192.168.1.178.55131    34.107.243.93.443      ESTABLISHED
+tcp6       0      0  2a02:4e0:2d36:37.55118 2001:4860:4825:6.443   ESTABLISHED
+```
+---
+---
