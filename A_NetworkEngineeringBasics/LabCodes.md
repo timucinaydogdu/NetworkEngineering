@@ -564,3 +564,96 @@ tcp6       0      0  2a02:4e0:2d36:37.55118 2001:4860:4825:6.443   ESTABLISHED
 ```
 ---
 ---
+## Ders 12
+-   Hata kontrol basamak adımları
+```bash
+ifconfig en0 | grep status
+ipconfig getifaddr en0
+ping -c 2 $(route -n get default | awk '/gateway:/{print $2}')
+ping -c 2 1.1.1.1
+dig example.com +short
+nc -zv -w 3 example.com 443
+curl -sI https://example.com | head -1
+```
+```bash
+        status: active
+192.168.1.178
+PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=0.902 ms
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=0.963 ms
+
+--- 192.168.1.1 ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 0.902/0.932/0.963/0.030 ms
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: icmp_seq=0 ttl=46 time=81.710 ms
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=46 time=79.505 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 79.505/80.607/81.710/1.103 ms
+104.20.23.154
+172.66.147.243
+Connection to example.com port 443 [tcp/https] succeeded!
+HTTP/2 200
+```
+---
+---
+-   Katman 1'de Hata örneği
+```bash
+networksetup -setairportpower en0 off
+ifconfig en0 | grep status
+ping -c 1 1.1.1.1
+networksetup -setairportpower en0 on
+```
+```bash
+Turning off the only airport interface found: en1
+        status: inactive
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: No route to host
+
+--- 1.1.1.1 ping statistics ---
+1 packets transmitted, 0 packets received, 100.0% packet loss
+en0 is not a Wi-Fi interface.
+Turning on the only airport interface found: en1
+```
+---
+---
+-    DNS sunucusu ve isim arızası farkı
+dig @192.0.2.1 example.com +time=2 +tries=1
+dig @1.1.1.1 example.com +short
+dig @1.1.1.1 yok-boyle-bir-site-12345.com | grep status
+```
+```bash
+; <<>> DiG 9.10.6 <<>> @192.0.2.1 example.com +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; connection timed out; no servers could be reached
+172.66.147.243
+104.20.23.154
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 9793
+```
+---
+---
+- Ağ Teşhis Programının çalışması   
+```bash
+ chmod +x AgTeshis.sh
+
+ ./AgTeshis.sh
+```
+```bash
+1) Katman 1-2: arabirim
+  [OK]   en0 aktif
+2) Katman 3: IP adresi
+  [OK]   IP: 192.168.1.178
+3) Gateway
+  [OK]   gateway 192.168.1.1 erisilebilir
+4) Internet (IP ile)
+  [OK]   1.1.1.1 erisilebilir
+5) DNS
+  [OK]   example.com cozuldu
+6) Uygulama (HTTPS)
+  [OK]   HTTPS 443 calisiyor
+```
+---
+---
