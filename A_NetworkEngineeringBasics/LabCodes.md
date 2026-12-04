@@ -657,3 +657,54 @@ dig @1.1.1.1 yok-boyle-bir-site-12345.com | grep status
 ```
 ---
 ---
+## Ders 13
+* Ayarlamalar bölümü erişimi
+```bash
+Switch>enable                   // Ayrıcalıklı modu aktif eder. 
+Switch#configure terminal       // Ghobal yapılandırmayı aktif eder. 
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
+```
+---
+* Switch adını değiştirmek. 
+```bash
+Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
+Switch(config)#hostname SW1     // Switch'in adını değiştirmekte kullanılır.'
+SW1(config)#                    // Switch ismi SW1 oldu. 
+```
+---
+* Switch adını değiştirmek. 
+```bash
+Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
+Switch(config)#hostname SW1     // Switch'in adını değiştirmekte kullanılır. 
+```
+---
+* Switch'in bir arayüz portuna erişmek. 
+```bash
+Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
+Switch(config)#interface Fa0/1  // Bağlantı arayüzü portunu aç. 
+Switch(config-if)#no switchport // Portu Lvl2 modundan Lv3 moduna geçirir.
+Switch(config-if)#              // Fa0/1 Portunun ayar konumumu. 
+```
+---
+* Switch'in bir arayüz portuna IP numarası vermek. 
+```bash
+Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
+Switch(config)#interface Fa0/1  // Bağlantı arayüzü portunu aç. 
+Switch(config-if)#no switchport // Portu Lvl2 modundan Lv3 moduna geçirir.
+Switch(config-if)#              // Fa0/1 Portunun ayar konumumu. 
+```
+---
+* IP'lerin durumuna bakmak için
+```bash
+Switch>show ip interface brief
+```
+---
+* Ayarları kaydetmek için
+```bash
+Switch#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+Switch#
+```
