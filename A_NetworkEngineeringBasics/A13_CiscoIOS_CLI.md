@@ -16,13 +16,19 @@
 
 **Terminal Komutları**
 
-* Switch Menü -> 3560-24PS -> CLI
+![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-12-05 07.45.44.png>)
+
+**Görevler**<br>
+○ Cihaza isim ver (hostname)<br>
+○ Bir arabirime IP ver ve aç (ip address + no shutdown)<br>
+○ show ip interface brief çalıştır<br>
+○ Ayarı kaydet (copy running-config startup-config)<br>
+
 ---
 * Ayarlamalar bölümü erişimi
 ```bash
 Switch>enable                   // Ayrıcalıklı modu aktif eder. 
 Switch#configure terminal       // Ghobal yapılandırmayı aktif eder. 
-Enter configuration commands, one per line.  End with CNTL/Z.
 Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
 ```
 ---
@@ -39,20 +45,14 @@ Switch(config)#                 // Tüm switch ayarları buradan yapılır.
 Switch(config)#hostname SW1     // Switch'in adını değiştirmekte kullanılır. 
 ```
 ---
-* Switch'in bir arayüz portuna erişmek. 
-```bash
-Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
-Switch(config)#interface Fa0/1  // Bağlantı arayüzü portunu aç. 
-Switch(config-if)#no switchport // Portu Lvl2 modundan Lv3 moduna geçirir.
-Switch(config-if)#              // Fa0/1 Portunun ayar konumumu. 
-```
----
 * Switch'in bir arayüz portuna IP numarası vermek. 
 ```bash
-Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
-Switch(config)#interface Fa0/1  // Bağlantı arayüzü portunu aç. 
-Switch(config-if)#no switchport // Portu Lvl2 modundan Lv3 moduna geçirir.
-Switch(config-if)#              // Fa0/1 Portunun ayar konumumu. 
+Switch(config)#                                             // Tüm switch ayarları buradan yapılır. 
+Switch(config)#interface Fa0/1                              // Bağlantı arayüzü portunu aç. 
+Switch(config-if)#no switchport                             // Portu Lvl2 modundan Lv3 moduna geçirir.
+Switch(config-if)#                                          // Fa0/1 Portunun ayar konumumu. 
+Switch(config-if)#ip address 192.168.10.2 255.255.255.0     // Porta IP atamak. 
+Switch(config-if)#no shotdown                               // Portu aktif etmek.
 ```
 ---
 * IP'lerin durumuna bakmak için
