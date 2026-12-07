@@ -1,4 +1,10 @@
+
+<div align="center">
+
 ## İkili sistem ve IPv4
+
+</div>
+
 * **Binary(İkiliSistem)** : Matematiksel iki taban sistemidir. 10 luk ve 16 lık tabanlar için taban dönüşümleri yapılır. 
 
     * 128 64 32 16 8 4 2 1 Dizesi hesaplama kolaylığı sağlar. 

@@ -1,4 +1,10 @@
+
+<div align="center">
+
 ## Ağ Ölçüleri
+
+</div>
+
 * Bandwidth : Bağlantının teoride taşıyabileceği maksimum miktardır. 
 * Latency : Verinin hedefe olan erişim süresini ifade etmek için kullanılır. 
 * Throughpart : Anlık olarak gerçekleşen veri hızı ve erişim süresidir. 

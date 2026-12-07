@@ -1,4 +1,11 @@
+
+<div align="center">
+
 ## Protokoller, Portlar ve APR
+
+
+</div>
+
 * **Protokol** : İletişime geçen ve geçilen programlar arası ortak iletişim kurallarıdır.
 
 * **Port** : Protokolle bağlı iletişime geçilen program veya hizmetlerin erişim noktasıdır. 

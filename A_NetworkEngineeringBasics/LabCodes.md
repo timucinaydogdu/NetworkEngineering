@@ -1,4 +1,10 @@
+
+<div align="center">
+
 # Lab Codes
+
+</div>
+
 ## Ders 1
 - MacOs sisteminde IP adresi ve MAC adresini verir.
 ```bash

@@ -1,4 +1,9 @@
-##　DHCP & DNS & NAT
+<div align="center">
+
+## DHCP & DNS & NAT
+
+
+</div>
 
 **DHCP** : DHCP server tarafından, IP / Subnet / Gateway / Lease time otomatik verilmesidir. 
 

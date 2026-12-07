@@ -1,4 +1,10 @@
-## Subnetting Hesaplamaları
+
+<div align="center">
+
+
+
+</div>
+
 * **Subnetting** : Mevcut ağın, alt ağ kategorilerine bölerek ayrıştırılmasıdır. 
 * Sebepleri ; 
 

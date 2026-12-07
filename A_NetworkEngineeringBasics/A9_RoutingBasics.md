@@ -1,4 +1,10 @@
+
+<div align="center">
+
 ## Router - Yönlendirme
+
+
+</div>
 
 **Router**: Bölgesel ağ gruplarını birbirine IP adresine bakarak bağlayan cihazdır. OSI katmanı 3 tür. 
 

@@ -1,5 +1,9 @@
+
+<div align="center">
+
 ## Cisco VLAN & TRUNK
 
+</div>
 **VLAN**(Sanal Ağ Oluşturmak) : Fiziksel bir switch'in birden çok mantıksal ağa bölünmesidir. Oluşturulan ağlar birbirini göremezler.
 
 * Yeni switch'te tüm portlar VLAN 1'dedir (varsayılan).

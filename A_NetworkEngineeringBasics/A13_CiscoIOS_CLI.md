@@ -1,4 +1,9 @@
+
+<div align="center">
+
 ## Neden CLI ve Packet Tracer?
+
+</div>
 
 * **IOS**: Cisco router ve switch'lerin işletim sistemi. Ona komut satırından (CLI) komut yazarsın.
 * **Packet Tracer**: Cisco'nun ücretsiz ağ simülatörü. Sanal router, switch ve PC'leri sürükleyip bağlarsın; gerçek cihaz almadan CLI çalışırsın.

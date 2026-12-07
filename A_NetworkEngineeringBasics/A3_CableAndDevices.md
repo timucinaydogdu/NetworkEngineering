@@ -1,4 +1,10 @@
+
+<div align="center">
+
 ## Kablolar Ve Cihazlar
+
+</div>
+
 * Bakır -> Verinin bakır tablo üzerinde taşınmasıdır. Hızlı ve kolay kurulur. 
 	* CAT5e : 1 Gbps / 100m -> Ofis ev tipi kullanımı vardır. 
 	* CAT6   : 1 Gbps / 100m & 10 Gbps / 55m -> Ofis veri merkezi. Kısa mesafe.

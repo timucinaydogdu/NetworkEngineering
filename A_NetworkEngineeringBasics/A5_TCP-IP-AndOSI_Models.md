@@ -1,4 +1,10 @@
+
+<div align="center">
+
 ## OSI ve TCP/IP Modelleri
+
+
+</div>
 
 1. Fiziksel Katmanı     : Bitlerin taşınması için kullanılan kablo ve jakların bağlantı katmanıdır. 
 

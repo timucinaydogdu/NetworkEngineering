@@ -1,4 +1,10 @@
+
+<div align="center">
+
 ## Switching & VLAN
+
+
+</div>
 
 **Switch** : Aynı ağda bulunan tüm cihazları birbirlerine bağlar. Bağlantı belirleyicisi MAC adresidir. OSI Katman 2 cihazıdır. **Davranışları**; 
 

@@ -1,4 +1,11 @@
+
+<div align="center">
+
 # Ağ temelleri
+
+</div>
+
+
 * Client : Bir hizmeti isteyen cihaz yada programdır. 
 * Server : İstek bekleyen ve cevap veren cihaz yada proğramdır. 
 * Host : Ağ üzerinden IP alabilen tüm cihazlardır. 
