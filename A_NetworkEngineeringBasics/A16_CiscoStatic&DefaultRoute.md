@@ -19,7 +19,7 @@
 ○ Ayarı kaydet<br>
 
 ---
-* Ping atmak
+* Ping atmak　Rotasızken(Başarısız olacak)
 ```bash
 R1> enable
 R1# ping 192.168.2.10

@@ -11,65 +11,86 @@
 
 **Komut Terminali Modları** : Komut satırının sonundaki işaret hangi modda olduğunu söyler. Mod değiştirmeden her komutu yazamazsın.
 
-![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-12-04 14.47.57.png>)
+* **Terminal Mod Navigasyonu**
 
-* **Terminal Mod Navigasyon**
+![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-12-07 17.04.05.png>)
 
-    * **exit** bir mod geri
-    * **end** doğrudan #(Ayrıcalık) moduna döner.
-    * Komutlar kısaltılabilir (conf t, int g0/1) ve ? o modda geçerli komutları listeler.
+## Ayar Senaryoları
+**Gerekli cihazlar**
+ 
+| # | Cihaz | Packet Tracer'da nerede | Adet | Adı (hostname) | Neden gerekli |
+|---|---|---|---|---|---|
+| 1 | **2960-24TT** switch | Network Devices > Switches | 1 | `SW1` | Lab switch'i. Konsol ayarı burada yapılacak. |
+| 2 | **2911** router | Network Devices > Routers | 1 | `R1` | Port IP'si verme alıştırması için. Switch portlarına IP verilmez, router portlarına verilir. |
+| 3 | **PC-PT** | End Devices > PC | 2 | `PC1`, `PC2` | Ağın istemci cihazları. |
 
-**Terminal Komutları**
+![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-12-07 17.22.04.png>)
 
-![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-12-05 07.45.44.png>)
 
-**Görevler**<br>
-○ Cihaza isim ver (hostname)<br>
-○ Bir arabirime IP ver ve aç (ip address + no shutdown)<br>
-○ show ip interface brief çalıştır<br>
-○ Ayarı kaydet (copy running-config startup-config)<br>
+### Adres tablosu
+ 
+| Cihaz | Arabirim | IP adresi | Subnet mask | Gateway |
+|---|---|---|---|---|
+| PC1 | Fa0 | `192.168.10.10` | `255.255.255.0` | `192.168.10.1` |
+| PC2 | Fa0 | `192.168.10.11` | `255.255.255.0` | `192.168.10.1` |
+| SW1 | VLAN 1 (yönetim) | `192.168.10.2` | `255.255.255.0` | `192.168.10.1` |
+| R1 | Gi0/0 | `192.168.10.1` | `255.255.255.0` | (yok, R1 gateway'in kendisi) |
 
----
-* Ayarlamalar bölümü erişimi
+### Cihaz Ayarlamaları
+* Switch İsim yapılandırması
 ```bash
-Switch>enable                   // Ayrıcalıklı modu aktif eder. 
-Switch#configure terminal       // Ghobal yapılandırmayı aktif eder. 
-Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname SW1
 ```
 ---
-* Switch adını değiştirmek. 
+* Switch IP Yapılandırması
 ```bash
-Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
-Switch(config)#hostname SW1     // Switch'in adını değiştirmekte kullanılır.'
-SW1(config)#                    // Switch ismi SW1 oldu. 
+SW1(config)# interface vlan 1
+SW1(config-if)# ip address 192.168.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
 ```
 ---
-* Switch adını değiştirmek. 
+* Switch Gateway Yapılandırması
 ```bash
-Switch(config)#                 // Tüm switch ayarları buradan yapılır. 
-Switch(config)#hostname SW1     // Switch'in adını değiştirmekte kullanılır. 
+SW1(config)# ip default-gateway 192.168.10.1
+SW1(config)# end
 ```
 ---
-* Switch'in bir arayüz portuna IP numarası vermek. 
+* Switch IP Raporlanması
 ```bash
-Switch(config)#                                             // Tüm switch ayarları buradan yapılır. 
-Switch(config)#interface Fa0/1                              // Bağlantı arayüzü portunu aç. 
-Switch(config-if)#no switchport                             // Portu Lvl2 modundan Lv3 moduna geçirir.
-Switch(config-if)#                                          // Fa0/1 Portunun ayar konumumu. 
-Switch(config-if)#ip address 192.168.10.2 255.255.255.0     // Porta IP atamak. 
-Switch(config-if)#no shotdown                               // Portu aktif etmek.
+SW1# show ip interface brief
 ```
 ---
-* IP'lerin durumuna bakmak için
+* Switch Ayarların kaydedilmesi
 ```bash
-Switch>show ip interface brief
+SW1# copy running-config startup-config
 ```
 ---
-* Ayarları kaydetmek için
+* Router İsim yapılandırması
 ```bash
-Switch#copy running-config startup-config
-Destination filename [startup-config]? 
-Building configuration...
-[OK]
-Switch#
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+```
+---
+* Router IP yapılandırması
+```bash
+R1(config)# interface gigabitEthernet 0/0
+R1(config-if)# description Link to SW1
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# end
+```
+---
+* Router IP Raporlaması
+```bash
+R1# show ip interface brief
+```
+---
+* Router Ayar Kaydedilmesi
+```bash
+R1# copy running-config startup-config
 ```
