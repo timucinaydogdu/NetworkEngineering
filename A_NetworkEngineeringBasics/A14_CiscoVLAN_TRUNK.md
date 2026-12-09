@@ -112,7 +112,7 @@ SW2(config)# end
 SW2# show vlan brief
 ```
 ---
-* Switch 1 Port Erişimlerinin Yapılandırması
+* Switch 2 Port Erişimlerinin Yapılandırması
 ```bash
 SW2(config)# interface Fa0/2
 SW2(config-if)# switchport mode access
