@@ -67,7 +67,7 @@ default            192.168.1.1        UGScg                 en0
 169.254            link#7             UCS                   en0      !
 192.168.1          link#7             UCS                   en0      !
 192.168.1.1/32     link#7             UCS                   en0      !
-192.168.1.1        10:3c:59:96:79:9a  UHLWIir               en0   1182
+192.168.1.1        10:3c:59:xx:xx:xx  UHLWIir               en0   1182
 192.168.1.3        link#7             UHLWI                 en0      !
 ```
 ---

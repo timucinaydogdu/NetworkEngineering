@@ -16,6 +16,7 @@
 
 ## Ayar Senaryoları
 * Ayarlı bir Network üzerinde erişim engeli oluşturmak. 
+
 ![Ekran görüntüsü](<../Assets/ScreenShots/Ekran Resmi 2026-12-12 19.30.26.png>)
 
 ## 1. Gerekli cihazlar

@@ -87,7 +87,7 @@ ciaddr = 192.168.1.178
 yiaddr = 192.168.1.178
 siaddr = 0.0.0.0
 giaddr = 0.0.0.0
-chaddr = c8:80:6d:24:ad:fa
+chaddr = c8:80:6d:xx:xx:xx
 sname =
 file =
 options:

@@ -341,7 +341,7 @@ default            192.168.1.1        UGScg                 en0
 169.254            link#7             UCS                   en0      !
 192.168.1          link#7             UCS                   en0      !
 192.168.1.1/32     link#7             UCS                   en0      !
-192.168.1.1        10:3c:59:96:79:9a  UHLWIir               en0   1182
+192.168.1.1        10:3c:59:xx:xx:xx  UHLWIir               en0   1182
 192.168.1.3        link#7             UHLWI                 en0      !
 ```
 ---
@@ -425,7 +425,7 @@ ifconfig en0 | grep ether
 arp -a
 ```
 ```bash
-        ether c8:80:6d:24:ad:fa
+        ether c8:80:6d:xx:xx:xx
 ? (192.168.1.1) at 10:3c:xx:xx:xx:xx on en0 ifscope [ethernet]
 ? (192.168.1.131) at xx:xx:xx:xx :52:30 on en0 ifscope [ethernet]
 ? (192.168.1.143) at 8c:33:96:xx:xx:xx on en0 ifscope [ethernet]
@@ -447,11 +447,11 @@ sudo tcpdump -i en0 -n -e -c 5 ether broadcast
 ```bash
 tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 listening on en0, link-type EN10MB (Ethernet), snapshot length 524288 bytes
-16:01:30.912548 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.1.1 tell 192.168.1.151, length 46
-16:01:47.904774 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.1.1 tell 192.168.1.151, length 46
-16:01:51.529484 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 82: 192.168.1.151.3517 > 192.168.1.255.3517: UDP, length 40
-16:01:51.530044 50:ff:20:95:26:ce > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 82: 192.168.1.151.3517 > 192.168.1.255.3517: UDP, length 40
-16:01:54.569497 fa:ef:a4:34:00:61 > ff:ff:ff:ff:ff:ff, 802.3, length 6: LLC, dsap Null (0x00) Individual, ssap Null (0x00) Response, ctrl 0xaf: Unnumbered, xid, Flags [Response], length 6: 01 02
+16:01:30.912548 50:ff:20:xx:xx:xx > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.1.1 tell 192.168.1.151, length 46
+16:01:47.904774 50:ff:20:xx:xx:xx > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 192.168.1.1 tell 192.168.1.151, length 46
+16:01:51.529484 50:ff:20:xx:xx:xx > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 82: 192.168.1.151.3517 > 192.168.1.255.3517: UDP, length 40
+16:01:51.530044 50:ff:20:xx:xx:xx > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 82: 192.168.1.151.3517 > 192.168.1.255.3517: UDP, length 40
+16:01:54.569497 fa:ef:a4:xx:xx:xx > ff:ff:ff:ff:ff:ff, 802.3, length 6: LLC, dsap Null (0x00) Individual, ssap Null (0x00) Response, ctrl 0xaf: Unnumbered, xid, Flags [Response], length 6: 01 02
 5 packets captured
 1214 packets received by filter
 0 packets dropped by kernel
@@ -487,7 +487,7 @@ ciaddr = 192.168.1.178
 yiaddr = 192.168.1.178
 siaddr = 0.0.0.0
 giaddr = 0.0.0.0
-chaddr = c8:80:6d:24:ad:fa
+chaddr = c8:80:6d:xx:xx:xx
 sname =
 file =
 options:
@@ -713,4 +713,11 @@ Destination filename [startup-config]?
 Building configuration...
 [OK]
 Switch#
+```
+
+**Usefull Commands**
+
+* MAC Adresslerini gizlemek
+```bash
+perl -pi -e 's/\b(?!ff:ff:ff)((?:[0-9a-f]{2}:){3})(?:[0-9a-f]{2}:){2}[0-9a-f]{2}\b/${1}xx:xx:xx/gi' A_*/*.md
 ```
