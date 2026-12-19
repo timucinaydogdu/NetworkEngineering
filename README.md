@@ -12,7 +12,7 @@ The scope grows with my learning roadmap: **networking, server systems, virtuali
 NetworkEngineering/
 ├── README.md
 ├── A_NetworkEngineeringBasics/
-│   ├── A1 … A18 lesson notes
+│   ├── A1 … A20 lesson notes
 │   ├── LabCodes.md
 │   └── Samples/        (shell scripts)
 └── Assets/ScreenShots/
@@ -40,6 +40,8 @@ NetworkEngineering/
 | A16 | [Static and default routes](<A_NetworkEngineeringBasics/A16_CiscoStatic&DefaultRoute.md>) | Static routing between routers | Published |
 | A17 | [Dynamic routing](<A_NetworkEngineeringBasics/A17_CiscoDinamic_Routing.md>) | Single-area OSPF | Published |
 | A18 | [Access control lists](<A_NetworkEngineeringBasics/A18_CiscoACL.md>) | Traffic filtering with ACLs | Published |
+| A19 | [NAT and PAT](<A_NetworkEngineeringBasics/A19_CiscoNAT&PAT.md>) | Inside/outside, static and dynamic NAT, PAT (overload) | Published |
+| A20 | [STP and EtherChannel](<A_NetworkEngineeringBasics/A20_CiscoSTP&EtherChannel.md>) | Layer 2 loops, spanning tree, link aggregation | Published |
  
 ## Lab approach
  
@@ -65,7 +67,8 @@ Every note ends with a **Lab-Raporu** section. The same commands are collected i
  
 ## Roadmap
  
-- Done in networking: fundamentals, subnetting, DHCP/DNS/NAT, and Cisco labs (VLAN, routing, OSPF, ACL).
+- Done in networking: fundamentals, subnetting, DHCP/DNS/NAT, and Cisco labs (VLAN, inter-VLAN routing, static routes, OSPF, ACL, NAT/PAT, STP, EtherChannel).
 - Then: Linux server administration, virtualization and storage, network security, monitoring and automation.
  
-This repository supports my path toward data center systems administration and auditing. See my [profile](https://github.com/timucinaydogdu) for the full roadmap.
+This repository supports my path toward data center systems administration and auditing. See my [GitHub profile](https://github.com/timucinaydogdu) for the full roadmap.
+ 
